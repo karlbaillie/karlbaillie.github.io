@@ -1,4 +1,4 @@
-# karlbaillie/apps
+# karlbaillie
 
 Static pages for my Android apps, served by GitHub Pages.
 
