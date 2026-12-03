@@ -1,0 +1,516 @@
+/* MoleMate landing page. Tokens mirror src/constants/theme.ts (light theme). */
+
+@font-face {
+  font-family: "Spline Sans";
+  src: url("assets/fonts/SplineSans-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spline Sans";
+  src: url("assets/fonts/SplineSans-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spline Sans";
+  src: url("assets/fonts/SplineSans-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --text: #0c1522;
+  --text-2: #5a6b7d;
+  --text-3: #8b98a7;
+  --line: #e3e9f2;
+  --line-strong: #cbd6e3;
+  --brand: #1d6fe5;
+  --brand-tint: #eaf1fd;
+  --ink: #0c1522;
+  --ink-pressed: #26333f;
+  --on-ink: #ffffff;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --max: 1040px;
+  --measure: 720px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Spline Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--brand);
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--surface);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  z-index: 10;
+}
+.skip:focus {
+  left: 16px;
+  top: 16px;
+}
+
+/* Header */
+
+.site-header {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.1px;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+}
+
+.site-header nav {
+  margin-left: auto;
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.site-header nav a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--brand);
+}
+
+/* Hero */
+
+.hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 32px 20px 8px;
+  text-align: center;
+}
+
+.hero .app-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(12, 21, 34, 0.08);
+}
+
+.kicker {
+  margin: 0;
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.hero .kicker {
+  margin-top: 24px;
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(34px, 6vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+
+.lede {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--text-2);
+  font-size: clamp(17px, 2.2vw, 20px);
+  line-height: 1.45;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pills li {
+  background: var(--brand-tint);
+  color: var(--brand);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ink-pressed);
+}
+
+.button.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+}
+
+.button.secondary:hover {
+  border-color: var(--text-3);
+}
+
+.soon {
+  margin: 16px 0 0;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+/* Sections */
+
+.section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 64px 20px 0;
+}
+
+.section h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(24px, 3.4vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.section-intro {
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--text-2);
+  font-size: 17px;
+}
+
+/* Feature cards */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.feature {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.icon-tile {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+
+.feature h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Screenshots */
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.shots figure {
+  margin: 0;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+}
+
+/* Privacy panel */
+
+.panel {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+}
+
+.panel p {
+  margin: 0 0 12px;
+  color: var(--text-2);
+}
+
+.text-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.checklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.checklist li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.checklist svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+/* Disclaimer */
+
+.callout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  max-width: var(--measure);
+}
+
+.callout svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+.callout h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.1px;
+}
+
+.callout p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+/* Footer */
+
+.site-footer {
+  margin-top: 72px;
+  border-top: 1px solid var(--line);
+  padding: 28px 20px 48px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.footer-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-footer a {
+  color: var(--text-2);
+}
+
+.site-footer a:hover {
+  color: var(--brand);
+}
+
+/* Privacy page */
+
+.prose {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 32px 20px 0;
+}
+
+.prose h1 {
+  margin: 8px 0 4px;
+  font-size: clamp(32px, 5vw, 44px);
+}
+
+.updated {
+  margin: 0 0 24px;
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+.prose h2 {
+  margin: 36px 0 10px;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+}
+
+.prose p,
+.prose li {
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.prose p {
+  margin: 0 0 14px;
+}
+
+.prose ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.prose li {
+  margin-bottom: 6px;
+}
+
+.prose strong {
+  color: var(--text);
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+  .section {
+    padding-top: 48px;
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .shots {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -20px;
+    padding: 0 20px 8px;
+  }
+
+  .shots figure {
+    flex: 0 0 72%;
+    scroll-snap-align: center;
+  }
+
+  .site-header nav {
+    gap: 14px;
+  }
+}
